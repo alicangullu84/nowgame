@@ -1,0 +1,91 @@
+/* nowgame: dev harfler, oyuncak adalar, çizgi film kartları. Çocuklar için iri, dokunması kolay düğmeler. */
+@font-face{font-family:'Baloo';font-weight:700;font-display:swap;src:url(/font/baloo-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
+@font-face{font-family:'Baloo';font-weight:700;font-display:swap;src:url(/font/baloo-ext-700.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-024F}
+@font-face{font-family:'Baloo';font-weight:800;font-display:swap;src:url(/font/baloo-800.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
+@font-face{font-family:'Baloo';font-weight:800;font-display:swap;src:url(/font/baloo-ext-800.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-024F}
+@font-face{font-family:'Nunito';font-weight:600;font-display:swap;src:url(/font/nunito-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
+@font-face{font-family:'Nunito';font-weight:600;font-display:swap;src:url(/font/nunito-ext-600.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-024F}
+@font-face{font-family:'Nunito';font-weight:800;font-display:swap;src:url(/font/nunito-800.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
+@font-face{font-family:'Nunito';font-weight:800;font-display:swap;src:url(/font/nunito-ext-800.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-024F}
+:root {
+  --gok: #3ec0d5; --gok-acik: #b9ecea; --cim: #6fc957; --cim-koyu: #58b144; --ink: #15345a; --gunes: #ffcb3d;
+  --baslik: 'Baloo', 'Trebuchet MS', sans-serif; --metin: 'Nunito', system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--cim); color: var(--ink); font: 600 17px/1.5 var(--metin); min-height: 100vh; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+ul { list-style: none; }
+h1, h2, h3, .btn, .tabela, .filters button { font-family: var(--baslik); font-weight: 800; line-height: 1.1; }
+a:focus-visible, button:focus-visible { outline: 5px solid var(--ink); outline-offset: 4px; border-radius: 24px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 5px 30px 0; border-radius: 20px; background: var(--gunes); font-size: 24px; box-shadow: 0 6px 0 #d99a0b; }
+
+/* Gökyüzü */
+.gok { position: relative; overflow: hidden; background: linear-gradient(var(--gok), #7fd5dd 55%, var(--gok-acik)); padding: 26px 20px 150px; }
+.bulut { position: absolute; pointer-events: none; }
+.b1 { width: 21vw; left: -5vw; top: 210px; } .b2 { width: 17vw; right: -3vw; top: 90px; } .b3 { width: 9vw; left: 17vw; top: 34px; opacity: .9; }
+
+/* Dev oyuncak harfler */
+.logo { position: relative; display: flex; justify-content: center; gap: .2em; font-size: clamp(66px, 15.5vw, 232px); line-height: .95; letter-spacing: -.01em; }
+.logo span { display: flex; }
+.logo i { font-style: normal; color: var(--h); -webkit-text-stroke: .1em #fff; paint-order: stroke fill; transform: rotate(var(--d)) translateY(var(--y));
+  filter: drop-shadow(0 .045em 0 var(--ink)); }
+
+/* En popüler dört oyunun adaları */
+.adalar { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 22px; max-width: 1360px; margin: 6px auto 0; }
+.ada { display: flex; flex-direction: column; align-items: center; border-radius: 40px; }
+.ada img { width: 100%; height: auto; animation: suzul 5s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -1.3s); transition: scale .2s; }
+.ada:hover img, .ada:focus-visible img { scale: 1.07; }
+.ada:active img { scale: .97; }
+@keyframes suzul { from { translate: 0 -7px; } to { translate: 0 9px; } }
+.tabela { background: #fff; border-radius: 18px; padding: 10px 20px 4px; margin-top: 2px; font-size: clamp(17px, 1.9vw, 28px); text-align: center; box-shadow: 0 7px 0 var(--renk); }
+
+/* Çimenlik: bütün oyunlar */
+.tepe { display: block; position: relative; width: 100%; height: 110px; margin-top: -109px; }
+.sec { max-width: 1280px; margin: 0 auto; padding: 14px 28px 90px; }
+.sec h2 { font-size: clamp(38px, 5vw, 64px); text-align: center; }
+.filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 16px 0 34px; }
+.filters button { min-height: 50px; padding: 5px 22px 0; font-size: 20px; color: var(--ink); background: #fff; border: 0; border-radius: 99px; cursor: pointer; box-shadow: 0 5px 0 var(--cim-koyu); }
+.filters button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 36px; }
+
+/* Çizgi film karesi gibi kart: sahne, dalga, renkli zemin */
+.card { position: relative; display: flex; flex-direction: column; height: 100%; background: var(--renk); border: 8px solid #fff; border-radius: 40px; overflow: hidden; box-shadow: 0 11px 0 var(--cim-koyu); transition: rotate .2s, translate .2s; }
+.grid li:nth-child(odd) .card:hover { rotate: -1.4deg; translate: 0 -6px; }
+.grid li:nth-child(even) .card:hover { rotate: 1.4deg; translate: 0 -6px; }
+.card:active { translate: 0 6px !important; }
+.card-img { position: relative; overflow: hidden; aspect-ratio: 16 / 9; }
+.card-img img { width: 100%; height: 100%; object-fit: cover; transition: scale .35s; }
+.card:hover .card-img img { scale: 1.06; }
+.card-img svg { position: absolute; left: -1px; bottom: -1px; width: calc(100% + 2px); height: 38px; fill: var(--renk); }
+.card-body { position: relative; flex: 1; padding: 4px 142px 24px 26px; }
+.card-body h3 { font-size: clamp(30px, 3.1vw, 42px); }
+.card-body p { font-size: 18px; font-weight: 800; line-height: 1.4; }
+.oyna { position: absolute; right: 22px; top: -34px; width: 104px; height: 104px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 7px 0 rgba(21, 52, 90, .3); transition: scale .2s; }
+.card:hover .oyna { scale: 1.1; }
+.oyna svg { width: 52px; height: 52px; fill: var(--ink); margin-left: 7px; }
+.badge { position: absolute; top: 16px; left: 14px; background: var(--gunes); font: 800 21px/1 var(--baslik); padding: 11px 15px 6px; border-radius: 14px; transform: rotate(-6deg); box-shadow: 0 4px 0 rgba(21, 52, 90, .35); }
+
+.foot { background: var(--ink); color: #fff; text-align: center; padding: 52px 24px 40px; }
+.foot p { max-width: 900px; margin: 0 auto; font-size: clamp(21px, 2.4vw, 30px); font-weight: 800; line-height: 1.4; text-wrap: balance; }
+.foot small { display: block; margin-top: 26px; font-size: 17px; color: #c5d6ec; }
+
+@media (max-width: 760px) {
+  .gok { padding: 24px 12px 110px; }
+  .logo { flex-direction: column; align-items: center; font-size: min(29vw, 150px); gap: 0; line-height: .82; }
+  .adalar { grid-template-columns: 1fr 1fr; gap: 20px 8px; margin-top: 18px; }
+  .tabela { font-size: 17px; padding: 8px 12px 3px; border-radius: 14px; }
+  .b1 { width: 40vw; left: -18vw; top: 150px; } .b2 { width: 34vw; right: -14vw; top: 40px; } .b3 { display: none; }
+  .tepe { height: 64px; margin-top: -63px; }
+  .sec { padding: 10px 14px 60px; }
+  .filters button { font-size: 18px; min-height: 46px; padding: 5px 17px 0; }
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .card { border-width: 6px; border-radius: 32px; }
+  .card-body { padding: 2px 104px 20px 18px; }
+  .card-body p { font-size: 16px; }
+  .oyna { width: 78px; height: 78px; right: 14px; top: -22px; }
+  .oyna svg { width: 40px; height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }
